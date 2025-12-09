@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> <!-- Permite acentuação e caracteres especiais -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Torna a página responsiva -->
+    
+    <title>Acesso - Controle de Ponto</title> <!-- Título da aba -->
+    
+    <link rel="stylesheet" href="styles.css"> <!-- Arquivo CSS externo -->
+
+    <style>
+        /* -------- ESTILOS ESPECÍFICOS DO LOGIN -------- */
+
+        /* Centraliza tudo na tela (login no centro) */
+        body { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            flex-direction: column; 
+        }
+
+        /* Deixa o cabeçalho no topo absoluto */
+        header { 
+            width: 100%; 
+            position: absolute; 
+            top: 0; 
+        }
+
+        /* Container do login/cadastro */
+        #auth-container {
+            width: 100%; 
+            max-width: 450px; 
+            padding: 30px;
+            background-color: white; 
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            margin-top: 80px; /* distância do topo */
+        }
+
+        /* Abas (Login / Cadastro) */
+        .tabs { 
+            display: flex; 
+            justify-content: space-around; 
+            margin-bottom: 20px; 
+            border-bottom: 2px solid #ddd; 
+        }
+
+        /* Botões das abas */
+        .tab-button { 
+            padding: 10px; 
+            cursor: pointer; 
+            border: none; 
+            background: none; 
+            font-size: 1.1em; 
+            color: #555; 
+        }
+
+        /* Aba ativa (selecionada) */
+        .tab-button.active { 
+            font-weight: bold; 
+            color: #3a506b; 
+            border-bottom: 2px solid #3a506b; 
+        }
+
+        /* Esconde formulários */
+        .auth-form { 
+            display: none; 
+        }
+
+        /* Mostra o formulário ativo */
+        .auth-form.active { 
+            display: block; 
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cabeçalho fixo no topo -->
+    <header>
+        <h1>Controle de Ponto</h1>
+    </header>
+
+    <!-- Container de login e cadastro -->
+    <div id="auth-container">
+
+        <!-- Abas para alternar entre Login e Cadastro -->
+        <div class="tabs">
+            <button class="tab-button active" data-tab="login">Login</button>
+            <button class="tab-button" data-tab="cadastro">Cadastro</button>
+        </div>
+
+        <!-- FORMULÁRIO DE LOGIN -->
+        <form id="form-login" class="auth-form active">
+            <h2>Entrar</h2>
+
+            <!-- Campo de e-mail -->
+            <div class="campo-form">
+                <label>E-mail:</label>
+                <input 
+                    type="email" 
+                    id="login-email" 
+                    required 
+                    placeholder="email@exemplo.com"
+                >
+            </div>
+
+            <!-- Campo de senha -->
+            <div class="campo-form">
+                <label>Senha:</label>
+                <input 
+                    type="password" 
+                    id="login-senha" 
+                    required 
+                    placeholder="Sua senha"
+                >
+            </div>
+
+            <!-- Botão de login -->
+            <button type="submit">Entrar no Sistema</button>
+        </form>
+
+        <!-- FORMULÁRIO DE CADASTRO -->
+        <form id="form-cadastro" class="auth-form">
+            <h2>Novo Cadastro</h2>
+
+            <!-- Nome -->
+            <div class="campo-form">
+                <label>Nome:</label>
+                <input 
+                    type="text" 
+                    id="cadastro-nome" 
+                    required 
+                    placeholder="Seu Nome"
+                >
+            </div>
+
+            <!-- E-mail -->
+            <div class="campo-form">
+                <label>E-mail:</label>
+                <input 
+                    type="email" 
+                    id="cadastro-email" 
+                    required 
+                    placeholder="email@exemplo.com"
+                >
+            </div>
+
+            <!-- Senha -->
+            <div class="campo-form">
+                <label>Senha:</label>
+                <input 
+                    type="password" 
+                    id="cadastro-senha" 
+                    required 
+                    minlength="6" 
+                    placeholder="Mínimo 6 caracteres"
+                >
+            </div>
+
+            <!-- Confirmar senha -->
+            <div class="campo-form">
+                <label>Confirmar Senha:</label>
+                <input 
+                    type="password" 
+                    id="cadastro-confirmar-senha" 
+                    required 
+                    minlength="6" 
+                    placeholder="Repita a senha"
+                >
+
+                <!-- Aviso caso as senhas não coincidam -->
+                <p id="erro-senha" 
+                   style="color:red; display:none; font-size:0.9em;">
+                   Senhas não conferem.
+                </p>
+            </div>
+
+            <!-- Botão cadastrar -->
+            <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2025 Sistema Acadêmico.</p>
+    </footer>
+
+    <!-- Arquivo JS para alternar abas, validar senha e login -->
+    <script src="script.js"></script>
+</body>
+</html>

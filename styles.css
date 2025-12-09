@@ -1,0 +1,199 @@
+/* ================================================================= */
+/* 🎨 PALETA DE CORES */
+/* ================================================================= */
+
+:root {
+    --cor-primaria: #1e3a8a;      /* Azul escuro premium */
+    --cor-primaria-clara: #3b82f6; /* Azul destaque */
+    --cor-secundaria: #0ea5e9;    /* Azul água */
+    --cor-fundo: #f1f5f9;         /* Cinza claro elegante */
+    --cor-card: #ffffff;          /* Branco limpo */
+    --cor-texto: #0f172a;         /* Preto azulado */
+    --cor-texto-suave: #475569;   /* Cinza elegante */
+    --cor-borda: #e2e8f0;         /* Bordas suaves */
+    --cor-sucesso: #16a34a;
+    --cor-erro: #dc2626;
+}
+
+
+/* ================================================================= */
+/* 🌍 ESTILOS GERAIS */
+/* ================================================================= */
+
+body {
+    font-family: 'Inter', 'Arial', sans-serif;
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    color: var(--cor-texto);
+    margin-bottom: 15px;
+}
+
+/* ================================================================= */
+/* 🧭 HEADER */
+/* ================================================================= */
+
+header {
+    background: var(--cor-primaria);
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+header nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+header nav a:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+header nav a.active {
+    background: var(--cor-primaria-clara);
+}
+
+
+/* ================================================================= */
+/* 📦 CONTEÚDO PRINCIPAL */
+/* ================================================================= */
+
+main {
+    max-width: 950px;
+    background: var(--cor-card);
+    margin: 40px auto;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+
+/* ================================================================= */
+/* 📝 FORMULÁRIOS */
+/* ================================================================= */
+
+.campo-form {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.campo-form label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.campo-form input,
+.campo-form select {
+    padding: 12px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.campo-form input:focus,
+.campo-form select:focus {
+    outline: none;
+    border-color: var(--cor-primaria-clara);
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+}
+
+/* ================================================================= */
+/* 🔘 BOTÕES */
+/* ================================================================= */
+
+button {
+    background: var(--cor-primaria-clara);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    width: fit-content;
+}
+
+button:hover {
+    background: var(--cor-primaria);
+}
+
+
+/* ================================================================= */
+/* 📊 TABELA MODERNA */
+/* ================================================================= */
+
+#tabela-registros {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+#tabela-registros th {
+    background: var(--cor-primaria);
+    color: white;
+    padding: 14px;
+    font-weight: 600;
+}
+
+#tabela-registros td {
+    padding: 12px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+#tabela-registros tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#tabela-registros tr:hover {
+    background: #e2e8f0;
+    transition: .2s;
+}
+
+
+/* ================================================================= */
+/* 🦶 FOOTER */
+/* ================================================================= */
+
+footer {
+    background: var(--cor-texto);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+    font-size: 0.95em;
+}
+
+
+/* ================================================================= */
+/* 📱 RESPONSIVIDADE */
+/* ================================================================= */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px;
+    }
+
+    header nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

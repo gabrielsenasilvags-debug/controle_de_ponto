@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> <!-- Define o conjunto de caracteres como UTF-8 (suporta acentos) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Torna o site responsivo para celular -->
+    <title>Registrar Ponto</title> <!-- Título que aparece na aba do navegador -->
+    <link rel="stylesheet" href="styles.css"> <!-- Importa o arquivo de estilos CSS -->
+</head>
+
+<body>
+    <!-- Cabeçalho da página com o título e o menu -->
+    <header>
+        <h1>Controle de Ponto</h1> <!-- Título principal da página -->
+
+        <!-- Navegação do site -->
+        <nav>
+            <a href="index.html" class="active">Registrar</a> <!-- Página atual -->
+            <a href="relatorios.html">Relatórios</a> <!-- Página de relatórios -->
+            
+            <!-- Botão de logout com estilo direto no HTML -->
+            <a href="#" id="btn-logout" 
+               style="background-color: #e63946; padding: 5px 10px; border-radius: 4px;">
+               Sair
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Seção para registrar o ponto -->
+        <section id="registro-ponto">
+            <h2>Bater Ponto Diário</h2>
+
+            <!-- Formulário para registrar um novo ponto -->
+            <form id="form-ponto">
+
+                <!-- Campo da matrícula do funcionário -->
+                <div class="campo-form">
+                    <label for="matricula">Matrícula do Funcionário:</label>
+                    <input type="text" id="matricula" required placeholder="Ex: 12345" minlength="3">
+                    <!-- "required" obriga o preenchimento | minlength exige pelo menos 3 caracteres -->
+                </div>
+                
+                <!-- Campo para escolher o tipo de registro -->
+                <div class="campo-form">
+                    <label for="tipoRegistro">Selecione o Tipo:</label>
+                    <select id="tipoRegistro" required>
+                        <option value="">Selecione...</option> <!-- Opção vazia -->
+                        <option value="entrada">Entrada</option>
+                        <option value="saida-almoco">Saída Almoço</option>
+                        <option value="retorno-almoco">Retorno Almoço</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                </div>
+
+                <!-- Campo exibindo a data e hora atual -->
+                <div class="campo-form">
+                    <label>Data e Hora:</label>
+                    <input type="text" id="dataHoraAtual" readonly>
+                    <!-- readonly impede edição, apenas visualização -->
+                </div>
+
+                <!-- Botão que envia o formulário -->
+                <button type="submit" id="btn-registrar">Confirmar Registro</button>
+            </form>
+        </section>
+
+        <hr> <!-- Linha divisória visual -->
+
+        <!-- Seção onde aparecem os últimos pontos registrados -->
+        <section id="historico-dia">
+            <h2>Últimos Registros</h2>
+
+            <!-- Tabela onde os registros do dia serão mostrados -->
+            <table id="tabela-registros">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tipo</th>
+                        <th>Data/Hora</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <!-- Linha padrão exibida enquanto os dados ainda estão carregando -->
+                    <tr><td colspan="3">Carregando...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Rodapé da página -->
+    <footer>
+        <p>&copy; 2025 Sistema Acadêmico.</p> <!-- Símbolo de copyright -->
+    </footer>
+
+    <!-- Arquivo JavaScript que controla ações como registrar ponto e carregar histórico -->
+    <script src="script.js"></script>
+</body>
+</html>

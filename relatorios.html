@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8"> <!-- Permite caracteres acentuados -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade em mobile -->
+
+    <title>Relatórios</title> <!-- Título da aba -->
+
+    <link rel="stylesheet" href="styles.css"> <!-- CSS principal -->
+
+    <style>
+        /* ----- ESTILOS ESPECÍFICOS DA PÁGINA DE RELATÓRIOS ----- */
+
+        /* Caixa estilizada para cada relatório */
+        .relatorio-card { 
+            background: white; 
+            border-left: 5px solid #3a506b; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+
+        /* Destaque em verde para horas trabalhadas */
+        .horas-trabalhadas { 
+            color: green; 
+            font-weight: bold; 
+        }
+
+        /* Destaque vermelho para ausências */
+        .ausencias { 
+            color: #e63946; 
+            font-weight: bold; 
+        }
+
+        /* Botão vermelho de reset */
+        .btn-danger { 
+            background-color: #dc3545; 
+            color: white; 
+            float: right; 
+            font-size: 0.9em; 
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cabeçalho com navegação -->
+    <header>
+        <h1>Relatórios de Ponto</h1>
+
+        <nav>
+            <a href="index.html">Registrar</a> <!-- Página de registro -->
+            <a href="relatorios.html" class="active">Relatórios</a> <!-- Página atual -->
+            
+            <!-- Botão de sair -->
+            <a href="#" 
+               id="btn-logout" 
+               style="background-color: #e63946; padding: 5px 10px; border-radius: 4px;">
+               Sair
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+
+            <!-- Título + botão para resetar o banco (LocalStorage) -->
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Resumo de Horas Trabalhadas</h2>
+
+                <!-- Botão que limpa todo o histórico salvo -->
+                <button id="btn-limpar-dados" class="btn-danger">Apagar Histórico (Reset)</button>
+            </div>
+
+            <!-- Onde o relatório será preenchido dinamicamente via JS -->
+            <div id="relatorio-container">
+                <p>Carregando...</p>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2025 Sistema Acadêmico.</p>
+    </footer>
+
+    <!-- Arquivo JS global -->
+    <script src="script.js"></script>
+
+    <script>
+        /* 
+            Quando a página terminar de carregar,
+            chama a função gerarRelatorio() que está no script.js
+            — mas só se ela existir.
+        */
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.gerarRelatorio) 
+                window.gerarRelatorio();
+        });
+    </script>
+
+</body>
+</html>
